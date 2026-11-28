@@ -74,7 +74,7 @@ def main():
     # need the rebased copies of 0001/0005 and the lock-screen charging patch
     # kept in patches/infinity17; plain LineageOS uses patches/lineage24.
     root = args.root.resolve()
-    crdroid_based = (root / 'vendor/infinity').is_dir() or (root / 'packages/apps/crDroidSettings').is_dir()
+    crdroid_based = (root / 'vendor/infinity').is_dir() or (root / 'packages/apps/crDroidSettings').is_dir() or (root / 'packages/apps/DerpFestParts').is_dir()
     series_dir = 'infinity17' if crdroid_based else 'lineage24'
     print(f'Using patch series: patches/{series_dir}')
     projects = {}

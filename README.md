@@ -1,11 +1,12 @@
 # Xiaomi 14T (degas) — LineageOS 24.0
 
-> **crDroid 13 (Android 17) adaptation.** This branch builds `lineage_degas`
-> for crDroid 17.0 with bundled GApps from `vendor/pixel/gms`
-> (`lunch lineage_degas-userdebug && m bacon`, local manifest: `crdroid-17`
-> branch of degasuser/local_manifests). It shares the degas fixes of the
-> `infinity-17` branch and sits on top of the `lineage-24.0` branch of
-> [mt6897-degas/android_device_xiaomi_degas](https://github.com/mt6897-degas/android_device_xiaomi_degas).
+> **DerpFest 17 adaptation.** This branch builds `lineage_degas` for
+> DerpFest 17 with bundled GApps (`lunch lineage_degas-cp2a-userdebug &&
+> m bacon`, local manifest: `derpfest-17` branch of
+> degasuser/local_manifests). DerpFest is a LineageOS-based AOSP ROM,
+> so the same device tree and patches work as for crDroid; apply-patches
+> detects DerpFest via `packages/apps/DerpFestParts`. The Leica camera
+> wiring from the `infinity-17` branch is carried over.
 > All device work, history and attribution below belong to the original
 > authors: Mikhail Mlhcnn (Advnirr), Degas Developers, the PixelOS 17 port
 > author (notnotshuts) and the mt6897-devs duchamp contributors.
