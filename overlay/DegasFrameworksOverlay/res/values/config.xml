@@ -328,10 +328,9 @@
     <bool name="config_dozeAlwaysOnDisplayAvailable">true</bool>
     <bool name="config_dozeAlwaysOnEnabled">false</bool>
     <string name="config_dozeComponent" translatable="false">com.android.systemui/com.android.systemui.doze.DozeService</string>
-    <string name="config_dozeDoubleTapSensorType" translatable="false">org.degas.sensor.double_tap</string>
     <bool name="config_dozePulsePickup">true</bool>
     <bool name="config_dozeSupportsAodWallpaper">true</bool>
-    <string name="config_dozeUdfpsLongPressSensorType" translatable="false">org.degas.sensor.udfps_long_press</string>
+    <string name="config_dozeUdfpsLongPressSensorType" translatable="false">org.lineageos.sensor.udfps</string>
     <bool name="config_enableBurnInProtection">true</bool>
     <bool name="config_enableHapticTextHandle">true</bool>
     <bool name="config_enableWcgMode">true</bool>

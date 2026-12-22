@@ -1,4 +1,2 @@
-allow platform_app vendor_hal_camera_bgservice:service_manager find;
-
 get_prop({ appdomain -isolated_app_all }, vendor_fingerprint_prop)
 get_prop({ appdomain -isolated_app_all }, vendor_payment_security_prop)

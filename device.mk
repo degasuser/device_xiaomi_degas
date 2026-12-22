@@ -3,21 +3,31 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-$(call inherit-product, $(SRC_TARGET_DIR)/product/generic_ramdisk.mk)
-
+# Enable project quotas and casefolding for emulated storage without sdcardfs
 $(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
 
+# Enforce generic ramdisk allow list
+$(call inherit-product, $(SRC_TARGET_DIR)/product/generic_ramdisk.mk)
+
+# Setup dalvik vm configs
 $(call inherit-product, frameworks/native/build/phone-xhdpi-6144-dalvik-heap.mk)
 
 # A/B
-$(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota/vabc_features.mk)
-PRODUCT_SYSTEM_PARTITIONS_FILE_SYSTEM_TYPE ?= erofs
-PRODUCT_VIRTUAL_AB_COMPRESSION_METHOD := lz4
+ifneq ($(WITH_GMS),true)
+    $(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota/launch_with_vendor_ramdisk.mk)
+    TARGET_RO_FILE_SYSTEM_TYPE := ext4
+else
+    $(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota/vabc_features.mk)
+    PRODUCT_VIRTUAL_AB_COMPRESSION_METHOD := lz4
+    TARGET_RO_FILE_SYSTEM_TYPE := erofs
+    PRODUCT_VIRTUAL_AB_COW_VERSION := 3
+    PRODUCT_VENDOR_PROPERTIES += ro.virtual_ab.compression.threads=true
+endif
 
 AB_OTA_POSTINSTALL_CONFIG += \
     RUN_POSTINSTALL_system=true \
     POSTINSTALL_PATH_system=system/bin/otapreopt_script \
-    FILESYSTEM_TYPE_system=$(PRODUCT_SYSTEM_PARTITIONS_FILE_SYSTEM_TYPE) \
+    FILESYSTEM_TYPE_system=$(TARGET_RO_FILE_SYSTEM_TYPE) \
     POSTINSTALL_OPTIONAL_system=true
 
 AB_OTA_POSTINSTALL_CONFIG += \
@@ -27,13 +37,14 @@ AB_OTA_POSTINSTALL_CONFIG += \
     POSTINSTALL_OPTIONAL_vendor=true
 
 PRODUCT_PACKAGES += \
-    android.hardware.boot-service.mediatek \
-    android.hardware.boot-service.mediatek_recovery
+    com.android.hardware.boot \
+    android.hardware.boot-service.default_recovery
 
 PRODUCT_PACKAGES += \
     checkpoint_gc \
     create_pl_dev \
-    create_pl_dev.recovery
+    create_pl_dev.recovery \
+    otapreopt_script
 
 PRODUCT_PACKAGES += \
     e2fsck.vendor_ramdisk \
@@ -43,48 +54,36 @@ PRODUCT_PACKAGES += \
     tune2fs.vendor_ramdisk
 
 PRODUCT_PACKAGES += \
-    otapreopt_script \
     update_engine \
     update_engine_sideload \
     update_verifier
 
+# AAPT
+PRODUCT_AAPT_CONFIG := normal
+PRODUCT_AAPT_PREF_CONFIG := xxhdpi
+
 # Audio
+$(call soong_config_set,android_hardware_audio,run_64bit,true)
+TARGET_EXCLUDES_AUDIOFX := true
+
 PRODUCT_PACKAGES += \
+    android.hardware.audio.service \
+    android.hardware.audio@7.1-impl \
     android.hardware.audio.effect@7.0-impl \
-    android.hardware.audio.service.degas \
-    android.hardware.bluetooth.audio-impl
-
-PRODUCT_PACKAGES += \
+    android.hardware.soundtrigger@2.3-impl \
     audio.bluetooth.default \
-    audio.primary.default \
-    audio.r_submix.default \
-    audio.usb.default \
-    audio_policy.stub
-
-PRODUCT_PACKAGES += \
     MtkInCallService
 
 PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/audio/audio_effects.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_effects.xml \
     $(LOCAL_PATH)/configs/audio/audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_configuration.xml \
+    frameworks/av/services/audiopolicy/config/a2dp_audio_policy_configuration_7_0.xml:$(TARGET_COPY_OUT_VENDOR)/etc/a2dp_audio_policy_configuration.xml \
+    frameworks/av/services/audiopolicy/config/a2dp_in_audio_policy_configuration_7_0.xml:$(TARGET_COPY_OUT_VENDOR)/etc/a2dp_in_audio_policy_configuration.xml \
     frameworks/av/services/audiopolicy/config/audio_policy_volumes.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_volumes.xml \
-    frameworks/av/services/audiopolicy/config/bluetooth_with_le_audio_policy_configuration_7_0.xml:$(TARGET_COPY_OUT_VENDOR)/etc/bluetooth_audio_policy_configuration.xml \
+    frameworks/av/services/audiopolicy/config/bluetooth_audio_policy_configuration_7_0.xml:$(TARGET_COPY_OUT_VENDOR)/etc/bluetooth_audio_policy_configuration.xml \
     frameworks/av/services/audiopolicy/config/default_volume_tables.xml:$(TARGET_COPY_OUT_VENDOR)/etc/default_volume_tables.xml \
-    frameworks/av/services/audiopolicy/config/r_submix_audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/r_submix_audio_policy_configuration.xml
-
-ifneq ($(wildcard vendor/xiaomi/degas-dolby/fx/fx.mk),)
-TARGET_EXCLUDES_AUDIOFX := true
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/audio/audio_effects_dolby.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_effects.xml
-else
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/audio/audio_effects.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_effects.xml
-endif
-
-PRODUCT_PACKAGES += \
-    android.hardware.audio.low_latency.prebuilt.xml \
-    android.software.midi.prebuilt.xml
-
-$(call soong_config_set_bool,android_hardware_audio,skip_speaker_layout_channel_mask_field,true)
+    frameworks/av/services/audiopolicy/config/r_submix_audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/r_submix_audio_policy_configuration.xml \
+    frameworks/av/services/audiopolicy/config/usb_audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/usb_audio_policy_configuration.xml
 
 # Boot animation
 TARGET_SCREEN_HEIGHT := 2712
@@ -92,98 +91,31 @@ TARGET_SCREEN_WIDTH := 1220
 
 # Bluetooth
 PRODUCT_PACKAGES += \
-    android.hardware.bluetooth-service.mediatek
-
-PRODUCT_PACKAGES += \
-    android.hardware.bluetooth.prebuilt.xml \
-    android.hardware.bluetooth_le.prebuilt.xml
-
-# Camera
-PRODUCT_PACKAGES += \
-    android.hardware.camera.concurrent.prebuilt.xml \
-    android.hardware.camera.flash-autofocus.prebuilt.xml \
-    android.hardware.camera.front.prebuilt.xml \
-    android.hardware.camera.full.prebuilt.xml \
-    android.hardware.camera.raw.prebuilt.xml \
-    libgui_shim_miuicamera
-
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/miuicamera/default-permissions-miuicamera-degas.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/default-permissions/default-permissions-miuicamera-degas.xml \
-    $(LOCAL_PATH)/configs/miuicamera/miuicamera-hiddenapi-allowlist-degas.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/sysconfig/miuicamera-hiddenapi-allowlist-degas.xml \
-    $(LOCAL_PATH)/configs/miuicamera/privapp-permissions-miuicamera-degas.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/privapp-permissions-miuicamera-degas.xml
-
-# Chipinfo
-PRODUCT_PACKAGES += \
-    chipinfo
+    android.hardware.bluetooth.audio-impl
 
 # ConsumerIr
 PRODUCT_PACKAGES += \
     android.hardware.ir-service.example
 
-PRODUCT_PACKAGES += \
-    android.hardware.consumerir.prebuilt.xml
-
 # Display
 PRODUCT_PACKAGES += \
-    android.hardware.memtrack-service.mediatek
+    android.hardware.memtrack-service.mediatek-mali
 
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/displayconfig/display_id_4627039422300187648.xml:$(TARGET_COPY_OUT_VENDOR)/etc/displayconfig/display_id_4627039422300187648.xml \
-    frameworks/native/data/etc/android.hardware.opengles.aep.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.opengles.aep.xml
-
-PRODUCT_PACKAGES += \
-    android.hardware.vulkan.compute-0.prebuilt.xml \
-    android.hardware.vulkan.level-1.prebuilt.xml \
-    android.hardware.vulkan.version-1_3.prebuilt.xml \
-    android.software.opengles.deqp.level-2023-03-01.prebuilt.xml \
-    android.software.vulkan.deqp.level-2023-03-01.prebuilt.xml
+    $(LOCAL_PATH)/configs/displayconfig/display_id_4627039422300187648.xml:$(TARGET_COPY_OUT_VENDOR)/etc/displayconfig/display_id_4627039422300187648.xml
 
 # DRM
 PRODUCT_PACKAGES += \
-    com.android.hardware.drm.clearkey
-
-PRODUCT_VENDOR_LINKER_CONFIG_FRAGMENTS += \
-    $(LOCAL_PATH)/configs/linker.config.json
+    android.hardware.drm-service.clearkey
 
 # Fastbootd
 PRODUCT_PACKAGES += \
     fastbootd
 
-ifeq ($(TARGET_PROVIDES_FACE_UNLOCK_HAL),true)
-PRODUCT_PACKAGES += \
-    libcamera2ndk_vendor
-
-PRODUCT_VENDOR_PROPERTIES += \
-    persist.vendor.mifaced.fastlaunch=1 \
-    ro.vendor.miface.started=true
-endif
-
-# Fingerprint
-PRODUCT_PACKAGES += \
-    android.hardware.biometrics.fingerprint-service.xiaomi \
-    libudfpshandler
-
-PRODUCT_PACKAGES += \
-    android.hardware.fingerprint.prebuilt.xml
-
-$(call soong_config_set,XIAOMI_BIOMETRICS_FINGERPRINT,IMPL_VER,V2)
-
-# GNSS
-PRODUCT_PACKAGES += \
-    android.hardware.location.gps.prebuilt.xml
-
 # Health
 PRODUCT_PACKAGES += \
-    android.hardware.health-service.degas \
-    android.hardware.health-service.degas-recovery
-
-PRODUCT_PACKAGES += \
-    vendor.lineage.health-service.default
-
-$(call soong_config_set,lineage_health,charging_control_charging_disabled,1)
-$(call soong_config_set,lineage_health,charging_control_charging_enabled,0)
-$(call soong_config_set,lineage_health,charging_control_charging_path,/sys/class/power_supply/battery/input_suspend)
-$(call soong_config_set_bool,lineage_health,charging_control_supports_bypass,false)
+    android.hardware.health-service.mediatek \
+    android.hardware.health-service.mediatek-recovery
 
 # IFAA manager
 PRODUCT_PACKAGES += \
@@ -198,9 +130,7 @@ PRODUCT_PACKAGES += \
     init.cgroup.rc \
     init.connectivity.rc \
     init.fingerprint.rc \
-    init.misys.rc \
     init.mt6897.rc \
-    init.mt6897.usb.rc \
     init.project.rc \
     init.sensor_2_0.rc \
     ueventd.mt6897.rc \
@@ -209,44 +139,28 @@ PRODUCT_PACKAGES += \
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/init/init.recovery.mt6897.rc:$(TARGET_COPY_OUT_RECOVERY)/root/init.recovery.mt6897.rc
 
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/idc/focaltech_ts.idc:$(TARGET_COPY_OUT_VENDOR)/usr/idc/focaltech_ts.idc \
-    $(LOCAL_PATH)/configs/idc/goodix_ts.idc:$(TARGET_COPY_OUT_VENDOR)/usr/idc/goodix_ts.idc
-
-# Keymint
+# Lights
 PRODUCT_PACKAGES += \
-    android.hardware.hardware_keystore_V3.xml \
-    android.software.device_id_attestation.prebuilt.xml
+    android.hardware.light-service.xiaomi
 
-PRODUCT_COPY_FILES += \
-    frameworks/native/data/etc/android.hardware.keystore.app_attest_key.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.keystore.app_attest_key.xml
+# Linker
+PRODUCT_VENDOR_LINKER_CONFIG_FRAGMENTS += \
+    $(LOCAL_PATH)/configs/linker.config.json
 
 # Media
+PRODUCT_PACKAGES += \
+    libshim_codec2_hidl
+
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/media/media_codecs.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs.xml \
-    $(LOCAL_PATH)/configs/media/media_codecs_c2_mtk.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_c2_mtk.xml \
+    $(LOCAL_PATH)/configs/media/media_codecs_c2.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_c2.xml \
     $(LOCAL_PATH)/configs/media/media_codecs_performance.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_performance.xml \
     $(LOCAL_PATH)/configs/media/media_profiles_V1_0.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_profiles_V1_0.xml
 
-# Net
-PRODUCT_PACKAGES += \
-    android.software.ipsec_tunnels.prebuilt.xml
-
-PRODUCT_COPY_FILES += \
-    frameworks/native/data/etc/android.software.ipsec_tunnel_migration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.ipsec_tunnel_migration.xml
-
 # NFC
 PRODUCT_PACKAGES += \
-    android.hardware.nfc-service.nxp
-
-PRODUCT_PACKAGES += \
+    android.hardware.nfc-service.nxp \
     com.android.nfc_extras \
-    SecureElement \
     Tag
-
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/nfc/libnfc-nci.conf:$(TARGET_COPY_OUT_ODM)/etc/libnfc-nci.conf \
-    $(LOCAL_PATH)/configs/nfc/libnfc-nxp.conf:$(TARGET_COPY_OUT_ODM)/etc/libnfc-nxp.conf
 
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.nfc.ese.xml:$(TARGET_COPY_OUT_ODM)/etc/permissions/android.hardware.nfc.ese.xml \
@@ -262,8 +176,6 @@ PRODUCT_COPY_FILES += \
 # Overlays
 PRODUCT_ENFORCE_RRO_TARGETS := *
 
-$(call inherit-product, hardware/mediatek/overlay/mssi.mk)
-
 PRODUCT_PACKAGES += \
     DegasCarrierConfigOverlay \
     DegasFrameworksOverlay \
@@ -274,32 +186,55 @@ PRODUCT_PACKAGES += \
     TelephonyResOverlayDegas \
     TetheringResOverlayDegas
 
-ifneq ($(wildcard packages/apps/Aperture/Android.bp),)
-PRODUCT_PACKAGES += \
-    LineageApertureOverlayDegas
-endif
-
-ifneq ($(wildcard packages/apps/Dialer/Android.bp),)
-PRODUCT_PACKAGES += \
-    LineageDialerDegas
-endif
-
-ifneq ($(wildcard hardware/xiaomi/PowerOffAlarm/Android.bp),)
-PRODUCT_PACKAGES += \
-    PowerOffAlarm \
-    PowerOffAlarmOverlayDegas
-endif
-
 # Partitions
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
 
-# Parts
-PRODUCT_PACKAGES += \
-    XiaomiParts
+# Permissions
+PRODUCT_COPY_FILES += \
+    frameworks/native/data/etc/android.hardware.audio.low_latency.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.audio.low_latency.xml \
+    frameworks/native/data/etc/android.hardware.bluetooth.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.bluetooth.xml \
+    frameworks/native/data/etc/android.hardware.bluetooth_le.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.bluetooth_le.xml \
+    frameworks/native/data/etc/android.hardware.camera.concurrent.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.camera.concurrent.xml \
+    frameworks/native/data/etc/android.hardware.camera.flash-autofocus.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.camera.flash-autofocus.xml \
+    frameworks/native/data/etc/android.hardware.camera.front.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.camera.front.xml \
+    frameworks/native/data/etc/android.hardware.camera.full.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.camera.full.xml \
+    frameworks/native/data/etc/android.hardware.camera.raw.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.camera.raw.xml \
+    frameworks/native/data/etc/android.hardware.consumerir.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.consumerir.xml \
+    frameworks/native/data/etc/android.hardware.fingerprint.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.fingerprint.xml \
+    frameworks/native/data/etc/android.hardware.keystore.app_attest_key.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.keystore.app_attest_key.xml \
+    frameworks/native/data/etc/android.hardware.location.gps.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.location.gps.xml \
+    frameworks/native/data/etc/android.hardware.opengles.aep.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.opengles.aep.xml \
+    frameworks/native/data/etc/android.hardware.sensor.accelerometer.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.accelerometer.xml \
+    frameworks/native/data/etc/android.hardware.sensor.compass.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.compass.xml \
+    frameworks/native/data/etc/android.hardware.sensor.dynamic.head_tracker.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.dynamic.head_tracker.xml \
+    frameworks/native/data/etc/android.hardware.sensor.gyroscope.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.gyroscope.xml \
+    frameworks/native/data/etc/android.hardware.sensor.light.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.light.xml \
+    frameworks/native/data/etc/android.hardware.sensor.proximity.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.proximity.xml \
+    frameworks/native/data/etc/android.hardware.sensor.stepcounter.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.stepcounter.xml \
+    frameworks/native/data/etc/android.hardware.sensor.stepdetector.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.stepdetector.xml \
+    frameworks/native/data/etc/android.hardware.telephony.euicc.mep.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/android.hardware.telephony.euicc.mep.xml \
+    frameworks/native/data/etc/android.hardware.telephony.euicc.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/android.hardware.telephony.euicc.xml \
+    frameworks/native/data/etc/android.hardware.telephony.gsm.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.telephony.gsm.xml \
+    frameworks/native/data/etc/android.hardware.telephony.ims.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.telephony.ims.xml \
+    frameworks/native/data/etc/android.hardware.touchscreen.multitouch.jazzhand.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.touchscreen.multitouch.jazzhand.xml \
+    frameworks/native/data/etc/android.hardware.usb.accessory.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.usb.accessory.xml \
+    frameworks/native/data/etc/android.hardware.usb.host.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.usb.host.xml \
+    frameworks/native/data/etc/android.hardware.vulkan.compute-0.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.vulkan.compute-0.xml \
+    frameworks/native/data/etc/android.hardware.vulkan.level-1.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.vulkan.level-1.xml \
+    frameworks/native/data/etc/android.hardware.vulkan.version-1_3.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.vulkan.version-1_3.xml \
+    frameworks/native/data/etc/android.hardware.wifi.direct.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.wifi.direct.xml \
+    frameworks/native/data/etc/android.hardware.wifi.passpoint.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.wifi.passpoint.xml \
+    frameworks/native/data/etc/android.hardware.wifi.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.wifi.xml \
+    frameworks/native/data/etc/android.software.device_id_attestation.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.device_id_attestation.xml \
+    frameworks/native/data/etc/android.software.ipsec_tunnels.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.ipsec_tunnels.xml \
+    frameworks/native/data/etc/android.software.midi.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.midi.xml \
+    frameworks/native/data/etc/android.software.opengles.deqp.level-2023-03-01.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.opengles.deqp.level-2023-03-01.xml \
+    frameworks/native/data/etc/android.software.verified_boot.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.verified_boot.xml \
+    frameworks/native/data/etc/android.software.vulkan.deqp.level-2023-03-01.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.vulkan.deqp.level-2023-03-01.xml
 
-# Power
+# Power (Pixel libperfmgr from hardware/google/pixel)
 PRODUCT_PACKAGES += \
-    android.hardware.power-service.lineage-libperfmgr \
+    android.hardware.power-service.pixel-libperfmgr \
     libmtkperf_client_vendor \
     libperfctl_vendor \
     libpowerhalwrap_vendor
@@ -310,69 +245,32 @@ PRODUCT_COPY_FILES += \
 # Properties
 include $(LOCAL_PATH)/vendor_logtag.mk
 
-# Radio
-$(call inherit-product, hardware/lineage/compat/frameworks/compat.mk)
-
-PRODUCT_PACKAGES += \
-    mdota_symlink
-
+# Radio (IMS)
 PRODUCT_PACKAGES += \
     xiaomi-telephony-stub
 
 PRODUCT_BOOT_JARS += \
+    mediatek-common \
+    mediatek-framework \
+    mediatek-ims-base \
+    mediatek-ims-common \
+    mediatek-telecom-common \
+    mediatek-telephony-base \
+    mediatek-telephony-common \
     xiaomi-telephony-stub
 
-PRODUCT_PACKAGES += \
-    mediatek-common \
-    mediatek-common.xml \
-    mediatek-ims-base.xml \
-    mediatek-ims-common.xml \
-    mediatek-ims-extension-plugin.xml \
-    mediatek-telecom-common.xml \
-    mediatek-telephony-base.xml \
-    mediatek-telephony-common.xml \
-    privapp-permissions-com.mediatek.ims.xml \
-    privapp-permissions-com.mediatek.telephony.xml
-
-PRODUCT_PACKAGES += \
-    android.hardware.telephony.gsm.prebuilt.xml \
-    android.hardware.telephony.ims.prebuilt.xml
-
 PRODUCT_COPY_FILES += \
-    frameworks/native/data/etc/android.hardware.telephony.euicc.mep.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/android.hardware.telephony.euicc.mep.xml \
-    frameworks/native/data/etc/android.hardware.telephony.euicc.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/android.hardware.telephony.euicc.xml
-
-ifneq ($(wildcard packages/apps/OpenEUICC/Android.bp),)
-PRODUCT_PACKAGES += \
-    OpenEUICC
-endif
-
-# Screen density
-PRODUCT_AAPT_CONFIG := normal
-PRODUCT_AAPT_PREF_CONFIG := xxhdpi
+    $(LOCAL_PATH)/configs/permissions/privapp-permissions-com.mediatek.ims.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/privapp-permissions-com.mediatek.ims.xml \
+    $(LOCAL_PATH)/configs/permissions/privapp-permissions-com.mediatek.telephony.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/privapp-permissions-com.mediatek.telephony.xml
 
 # Sensors
 PRODUCT_PACKAGES += \
-    android.hardware.sensors-service.xiaomi-multihal
-
-PRODUCT_PACKAGES += \
-    sensors.dynamic_sensor_hal
-
-PRODUCT_PACKAGES += \
-    sensors.udfps.degas
+    android.hardware.sensors-service.xiaomi-multihal \
+    sensors.dynamic_sensor_hal \
+    sensors.xiaomi.v2
 
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/sensors/hals.conf:$(TARGET_COPY_OUT_VENDOR)/etc/sensors/hals.conf
-
-PRODUCT_PACKAGES += \
-    android.hardware.sensor.accelerometer.prebuilt.xml \
-    android.hardware.sensor.compass.prebuilt.xml \
-    android.hardware.sensor.dynamic.head_tracker.prebuilt.xml \
-    android.hardware.sensor.gyroscope.prebuilt.xml \
-    android.hardware.sensor.light.prebuilt.xml \
-    android.hardware.sensor.proximity.prebuilt.xml \
-    android.hardware.sensor.stepcounter.prebuilt.xml \
-    android.hardware.sensor.stepdetector.prebuilt.xml
 
 # Shipping API level
 PRODUCT_SHIPPING_API_LEVEL := 34
@@ -380,16 +278,12 @@ PRODUCT_SHIPPING_API_LEVEL := 34
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH) \
+    hardware/custom/interfaces \
     hardware/google/interfaces \
     hardware/google/pixel \
-    hardware/lineage/interfaces/power-libperfmgr \
     hardware/mediatek \
     hardware/mediatek/libmtkperf_client \
     hardware/xiaomi
-
-# Touchscreen
-PRODUCT_COPY_FILES += \
-    frameworks/native/data/etc/android.hardware.touchscreen.multitouch.jazzhand.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.touchscreen.multitouch.jazzhand.xml
 
 # Thermal
 PRODUCT_PACKAGES += \
@@ -399,24 +293,20 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/thermal_info_config.json:$(TARGET_COPY_OUT_VENDOR)/etc/thermal_info_config.json \
     $(LOCAL_PATH)/configs/thermald-devices.conf:$(TARGET_COPY_OUT_VENDOR)/etc/thermald-devices.conf
 
-# Verified boot
+# Touch
 PRODUCT_PACKAGES += \
-    android.software.verified_boot.prebuilt.xml
-
-# Vendor service manager
-PRODUCT_PACKAGES += \
-    vndservicemanager
+    vendor.lineage.touch@1.0-service.xiaomi
 
 # USB
+$(call soong_config_set,android_hardware_mediatek_usb,audio_accessory_supported,true)
+
 PRODUCT_PACKAGES += \
     android.hardware.usb-service.mediatek \
     android.hardware.usb.gadget-service.mediatek
 
+# Vendor service manager
 PRODUCT_PACKAGES += \
-    android.hardware.usb.accessory.prebuilt.xml \
-    android.hardware.usb.host.prebuilt.xml
-
-$(call soong_config_set_bool,android_hardware_mediatek_usb,audio_accessory_supported,true)
+    vndservicemanager
 
 # Vibrator
 $(call soong_config_set,vibrator,vibratortargets,vibratoraidlV2target)
@@ -427,52 +317,15 @@ PRODUCT_PACKAGES += \
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/excluded-input-devices.xml:$(TARGET_COPY_OUT_VENDOR)/etc/excluded-input-devices.xml
 
-# Wifi
-$(call soong_config_set_bool,mediatek_wifi_hal,use_pre_u_qpr2_struct,true)
+# Virtualization service
+$(call inherit-product, packages/modules/Virtualization/apex/product_packages.mk)
 
+# Wi-Fi
 PRODUCT_PACKAGES += \
     android.hardware.wifi-service \
     hostapd \
     libwifi-hal-wrapper \
-    wpa_supplicant \
-    wpa_supplicant_degas.conf
+    wpa_supplicant
 
-PRODUCT_PACKAGES += \
-    android.hardware.wifi.direct.prebuilt.xml \
-    android.hardware.wifi.passpoint.prebuilt.xml \
-    android.hardware.wifi.prebuilt.xml
-
+# Inherit proprietary blobs (generated from stock OS1.0.12.0.UNEEUXM)
 $(call inherit-product-if-exists, vendor/xiaomi/degas/degas-vendor.mk)
-
-$(call inherit-product-if-exists, vendor/xiaomi/miuicamera/miuicamera.mk)
-$(call inherit-product-if-exists, vendor/xiaomi/miuicamera/config.mk)
-$(call inherit-product-if-exists, device/xiaomi/degas-miuicamera/device.mk)
-
-ifneq ($(or $(wildcard vendor/xiaomi/miuicamera/miuicamera.mk),$(wildcard vendor/xiaomi/miuicamera/config.mk),$(wildcard device/xiaomi/degas-miuicamera/device.mk)),)
-PRODUCT_PRODUCT_PROPERTIES += \
-    ro.com.google.lens.oem_camera_package=com.android.camera
-
-$(call soong_config_set_bool,camera,override_format_from_reserved,true)
-endif
-
-$(call inherit-product-if-exists, vendor/xiaomi/degas-dolby/spatial/spatial.mk)
-
-$(call inherit-product-if-exists, vendor/xiaomi/degas-dolby/fx/fx.mk)
-
-DEGAS_DOLBY_VISION ?= false
-ifneq ($(wildcard vendor/xiaomi/degas-dolby/codec/codec.mk),)
-$(call inherit-product-if-exists, vendor/xiaomi/degas-dolby/codec/codec.mk)
-ifeq ($(DEGAS_DOLBY_VISION),true)
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/media/media_codecs_c2_with_dolby_vision.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_c2.xml \
-    $(LOCAL_PATH)/configs/media/media_codecs_dolby_vision.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_dolby_vision.xml
-else
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/media/media_codecs_c2_with_dolby_audio.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_c2.xml
-endif
-else
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/media/media_codecs_c2.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_c2.xml
-endif
-
-$(call inherit-product-if-exists, vendor/xiaomi/degas-charge/charge.mk)

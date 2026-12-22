@@ -33,9 +33,6 @@
 # Mfido
 /(odm|vendor/odm|system/vendor)/bin/fidoca_mitee                                                       u:object_r:hal_mfidoca_default_exec:s0
 
-/(vendor|system/vendor)/bin/hw/vendor\.xiaomi\.hardware\.misys\.core-service                           u:object_r:hal_misyscore_default_exec:s0
-/(vendor|system/vendor)/bin/hypsys_vendor                                                              u:object_r:hal_misys_vendor_default_exec:s0
-/data/vendor/misys(/.*)?                                                                               u:object_r:vendor_misys_data_file:s0
 
 # Mlipay
 /(odm|vendor/odm|system/vendor)/bin/mlipayd_mitee                                                      u:object_r:hal_mlipay_default_exec:s0

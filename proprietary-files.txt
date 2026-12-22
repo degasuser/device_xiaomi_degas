@@ -14,7 +14,7 @@ vendor/lib64/libADCSwitch.so
 vendor/lib64/libANS.so
 vendor/lib64/libMtkSpeechEnh.so
 vendor/lib64/lib_iir.so
-vendor/lib64/libalsautils.so:vendor/lib64/libalsautils-v34.so;FIX_SONAME
+vendor/lib64/libalsautils.so:vendor/lib64/libalsautils-v34.so
 vendor/lib64/libaudio_param_parser-vnd.so
 vendor/lib64/libaudiocloudctrl.so
 vendor/lib64/libaudiocompensationfilter_vendor.so
@@ -37,7 +37,7 @@ vendor/lib64/libcvsd_mtk.so
 vendor/lib64/libfvaudio.so
 vendor/lib64/libmbrainSDKv.so
 vendor/lib64/libmisight.so
-vendor/lib64/libmisoundcrossfade.so;FIX_SONAME
+vendor/lib64/libmisoundcrossfade.so
 vendor/lib64/libmisoundfpsop.so
 vendor/lib64/libmisoundparser.so
 vendor/lib64/libmispowerop.so
@@ -47,7 +47,7 @@ vendor/lib64/libmtkshifter_vendor.so
 vendor/lib64/libmtkspparser.so
 vendor/lib64/libnxp_extamp_intf.so
 vendor/lib64/librt_extamp_intf.so
-vendor/lib64/libspeech_enh_lib.so;FIX_SONAME
+vendor/lib64/libspeech_enh_lib.so
 vendor/lib64/libspeechparser_vendor.so
 vendor/lib64/libvow_ap_test_aa.so
 vendor/lib64/libvow_ap_test_dd.so
@@ -301,12 +301,12 @@ vendor/lib64/libhis_motion_tracker.so;MODULE_SUFFIX=-vendor
 vendor/lib64/libimagebuffer_wrapper.so
 vendor/lib64/libjpeg-alpha-oal_vendor.so
 vendor/lib64/libjpeg-alpha_vendor.so
-vendor/lib64/libjpegdecoder.so:vendor/lib64/libjpegdecoder-v34.so;FIX_SONAME
-vendor/lib64/libjpegencoder.so:vendor/lib64/libjpegencoder-v34.so;FIX_SONAME
+vendor/lib64/libjpegdecoder.so:vendor/lib64/libjpegdecoder-v34.so
+vendor/lib64/libjpegencoder.so:vendor/lib64/libjpegencoder-v34.so
 vendor/lib64/libmiSATTranslate.so
 vendor/lib64/libmialgo_ai_vision.so
 vendor/lib64/libmialgo_video_seg_depth.so
-vendor/lib64/libmialgoengine.so;DISABLE_CHECKELF
+vendor/lib64/libmialgoengine.so
 vendor/lib64/libmibokeh_mt6873.so
 vendor/lib64/libmicamera_adapter.so
 vendor/lib64/libmicamjson.so
@@ -327,7 +327,7 @@ vendor/lib64/libmvpu_wrapper.so
 vendor/lib64/libn3d_tuning.so
 vendor/lib64/librelight_only.so
 vendor/lib64/libremosaic_wrapper.so;MODULE_SUFFIX=-vendor
-vendor/lib64/libultrahdr.so:vendor/lib64/libultrahdr-v34.so;FIX_SONAME
+vendor/lib64/libultrahdr.so:vendor/lib64/libultrahdr-v34.so
 vendor/lib64/libvideoBokeh.so
 vendor/lib64/mt6897/degasimx906wide_mipi_raw_IdxMgr.so;SYMLINK=vendor/lib64/degasimx906wide_mipi_raw_IdxMgr.so
 vendor/lib64/mt6897/degasimx906wide_mipi_raw_tuning.so;SYMLINK=vendor/lib64/degasimx906wide_mipi_raw_tuning.so
@@ -781,22 +781,22 @@ vendor/etc/camera/mimotion_f5w.bin
 
 # Camera (SQLiteModule database)
 vendor/bin/crossbuild/DataSet/SQLiteModule/db/port_select.db
-odm/bin/crossbuild/DataSet/SQLiteModule/db/ae/mt6897/ParameterDB_ae.db;SYMLINK=odm/bin/crossbuild/DataSet/SQLiteModule/db/ae/ParameterDB_ae.db;MAKE_COPY_RULE_ONLY
-odm/bin/crossbuild/DataSet/SQLiteModule/db/af/mt6897/ParameterDB_af.db;SYMLINK=odm/bin/crossbuild/DataSet/SQLiteModule/db/af/ParameterDB_af.db;MAKE_COPY_RULE_ONLY
-odm/bin/crossbuild/DataSet/SQLiteModule/db/awb/mt6897/ParameterDB_awb.db;SYMLINK=odm/bin/crossbuild/DataSet/SQLiteModule/db/awb/ParameterDB_awb.db;MAKE_COPY_RULE_ONLY
-odm/bin/crossbuild/DataSet/SQLiteModule/db/awbsync/mt6897/ParameterDB_awbsync.db;SYMLINK=odm/bin/crossbuild/DataSet/SQLiteModule/db/awbsync/ParameterDB_awbsync.db;MAKE_COPY_RULE_ONLY
-odm/bin/crossbuild/DataSet/SQLiteModule/db/feature/mt6897/ParameterDB_feature.db;SYMLINK=odm/bin/crossbuild/DataSet/SQLiteModule/db/feature/ParameterDB_feature.db;MAKE_COPY_RULE_ONLY
-odm/bin/crossbuild/DataSet/SQLiteModule/db/flash/mt6897/ParameterDB_flash.db;SYMLINK=odm/bin/crossbuild/DataSet/SQLiteModule/db/flash/ParameterDB_flash.db;MAKE_COPY_RULE_ONLY
-odm/bin/crossbuild/DataSet/SQLiteModule/db/flashcali/mt6897/ParameterDB_flashcali.db;SYMLINK=odm/bin/crossbuild/DataSet/SQLiteModule/db/flashcali/ParameterDB_flashcali.db;MAKE_COPY_RULE_ONLY
-odm/bin/crossbuild/DataSet/SQLiteModule/db/mt6897/ParameterDB.db;SYMLINK=odm/bin/crossbuild/DataSet/SQLiteModule/db/ParameterDB.db;MAKE_COPY_RULE_ONLY
-odm/bin/crossbuild/DataSet/SQLiteModule/db/mt6897/sw_top_control_data.db;SYMLINK=odm/bin/crossbuild/DataSet/SQLiteModule/db/sw_top_control_data.db;MAKE_COPY_RULE_ONLY
-odm/bin/crossbuild/DataSet/SQLiteModule/db/mt6897/top_control_data.db;SYMLINK=odm/bin/crossbuild/DataSet/SQLiteModule/db/top_control_data.db;MAKE_COPY_RULE_ONLY
-odm/bin/crossbuild/DataSet/SQLiteModule/db/pd/mt6897/ParameterDB_pd.db;SYMLINK=odm/bin/crossbuild/DataSet/SQLiteModule/db/pd/ParameterDB_pd.db;MAKE_COPY_RULE_ONLY
-odm/bin/crossbuild/DataSet/SQLiteModule/db/pipeline/mt6897/ParameterDB_pipeline.db;SYMLINK=odm/bin/crossbuild/DataSet/SQLiteModule/db/pipeline/ParameterDB_pipeline.db;MAKE_COPY_RULE_ONLY
-odm/bin/crossbuild/DataSet/SQLiteModule/db/port_select.db;MAKE_COPY_RULE_ONLY
-odm/bin/crossbuild/DataSet/SQLiteModule/db/tone/mt6897/ParameterDB_tone.db;SYMLINK=odm/bin/crossbuild/DataSet/SQLiteModule/db/tone/ParameterDB_tone.db;MAKE_COPY_RULE_ONLY
-odm/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/mt6897/ISP_info.db;SYMLINK=odm/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/ISP_info.db;MAKE_COPY_RULE_ONLY
-odm/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB_aov/mt6897/ISP_info.db;SYMLINK=odm/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB_aov/ISP_info.db;MAKE_COPY_RULE_ONLY
+odm/bin/crossbuild/DataSet/SQLiteModule/db/ae/mt6897/ParameterDB_ae.db;SYMLINK=odm/bin/crossbuild/DataSet/SQLiteModule/db/ae/ParameterDB_ae.db
+odm/bin/crossbuild/DataSet/SQLiteModule/db/af/mt6897/ParameterDB_af.db;SYMLINK=odm/bin/crossbuild/DataSet/SQLiteModule/db/af/ParameterDB_af.db
+odm/bin/crossbuild/DataSet/SQLiteModule/db/awb/mt6897/ParameterDB_awb.db;SYMLINK=odm/bin/crossbuild/DataSet/SQLiteModule/db/awb/ParameterDB_awb.db
+odm/bin/crossbuild/DataSet/SQLiteModule/db/awbsync/mt6897/ParameterDB_awbsync.db;SYMLINK=odm/bin/crossbuild/DataSet/SQLiteModule/db/awbsync/ParameterDB_awbsync.db
+odm/bin/crossbuild/DataSet/SQLiteModule/db/feature/mt6897/ParameterDB_feature.db;SYMLINK=odm/bin/crossbuild/DataSet/SQLiteModule/db/feature/ParameterDB_feature.db
+odm/bin/crossbuild/DataSet/SQLiteModule/db/flash/mt6897/ParameterDB_flash.db;SYMLINK=odm/bin/crossbuild/DataSet/SQLiteModule/db/flash/ParameterDB_flash.db
+odm/bin/crossbuild/DataSet/SQLiteModule/db/flashcali/mt6897/ParameterDB_flashcali.db;SYMLINK=odm/bin/crossbuild/DataSet/SQLiteModule/db/flashcali/ParameterDB_flashcali.db
+odm/bin/crossbuild/DataSet/SQLiteModule/db/mt6897/ParameterDB.db;SYMLINK=odm/bin/crossbuild/DataSet/SQLiteModule/db/ParameterDB.db
+odm/bin/crossbuild/DataSet/SQLiteModule/db/mt6897/sw_top_control_data.db;SYMLINK=odm/bin/crossbuild/DataSet/SQLiteModule/db/sw_top_control_data.db
+odm/bin/crossbuild/DataSet/SQLiteModule/db/mt6897/top_control_data.db;SYMLINK=odm/bin/crossbuild/DataSet/SQLiteModule/db/top_control_data.db
+odm/bin/crossbuild/DataSet/SQLiteModule/db/pd/mt6897/ParameterDB_pd.db;SYMLINK=odm/bin/crossbuild/DataSet/SQLiteModule/db/pd/ParameterDB_pd.db
+odm/bin/crossbuild/DataSet/SQLiteModule/db/pipeline/mt6897/ParameterDB_pipeline.db;SYMLINK=odm/bin/crossbuild/DataSet/SQLiteModule/db/pipeline/ParameterDB_pipeline.db
+odm/bin/crossbuild/DataSet/SQLiteModule/db/port_select.db
+odm/bin/crossbuild/DataSet/SQLiteModule/db/tone/mt6897/ParameterDB_tone.db;SYMLINK=odm/bin/crossbuild/DataSet/SQLiteModule/db/tone/ParameterDB_tone.db
+odm/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/mt6897/ISP_info.db;SYMLINK=odm/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/ISP_info.db
+odm/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB_aov/mt6897/ISP_info.db;SYMLINK=odm/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB_aov/ISP_info.db
 
 # Connectivity
 vendor/bin/conninfra_loader
@@ -938,7 +938,7 @@ vendor/lib64/liboemcrypto.so
 vendor/lib64/libwvkeybox.so
 
 # Fingerprint
-odm/lib64/hw/fingerprint.goodix_fod.so:odm/lib64/hw/fingerprint.goodix_fod.default.so;FIX_SONAME
+odm/lib64/hw/fingerprint.goodix_fod.so:odm/lib64/hw/fingerprint.goodix_fod.default.so
 odm/lib64/libgf_hal.so
 vendor/lib64/vendor.xiaomi.hardware.fx.tunnel-V1-ndk.so
 
@@ -962,13 +962,11 @@ vendor/etc/security/cacerts_supl/399e7759.0
 vendor/etc/security/cacerts_supl/3ad48a91.0
 vendor/etc/security/cacerts_supl/4bcd7fc4.0
 vendor/etc/security/cacerts_supl/6d4bcacf.0
-vendor/etc/security/cacerts_supl/75680d2e.0
 vendor/etc/security/cacerts_supl/7651b327.0
 vendor/etc/security/cacerts_supl/c44cc0c0.0
 vendor/etc/security/cacerts_supl/c542733d.0
 vendor/etc/security/cacerts_supl/c90bc37d.0
 vendor/etc/security/cacerts_supl/d52df039.0
-vendor/etc/security/cacerts_supl/e071171e.0
 vendor/etc/security/cacerts_supl/ed39abd0.0
 vendor/etc/security/cacerts_supl/f336e3d1.0
 vendor/etc/security/cacerts_supl/facacbc6.0
@@ -1045,7 +1043,7 @@ vendor/etc/init/android.hardware.security.keymint.mitee@3.0-service.rc
 vendor/etc/vintf/manifest/android.hardware.security.keymint-service.mitee.xml
 vendor/etc/vintf/manifest/android.hardware.security.secureclock-service.mitee.xml
 vendor/etc/vintf/manifest/android.hardware.security.sharedsecret-service.mitee.xml
-vendor/lib64/android.hardware.security.keymint-V3-ndk.so:vendor/lib64/android.hardware.security.keymint-V3-ndk-v34.so;FIX_SONAME
+vendor/lib64/android.hardware.security.keymint-V3-ndk.so:vendor/lib64/android.hardware.security.keymint-V3-ndk-v34.so
 
 # Ladder
 vendor/lib64/libladder.so
@@ -1097,12 +1095,10 @@ vendor/etc/init.insmod.mt6897.cfg
 vendor/etc/init/hw/init.mtkgki.rc
 
 # Native public libraries
-system/etc/public.libraries-mtk.txt
 vendor/etc/public.libraries.txt
 
 # Neural Networks
-vendor/lib64/libnir_neon_driver_ndk.mtk.vndk.so;FIX_SONAME
-system_ext/lib64/libapu_mdw_ext.mtk.so
+vendor/lib64/libnir_neon_driver_ndk.mtk.vndk.so
 system_ext/lib64/libapuwareapusys.mtk.so
 system_ext/lib64/libapuwareapusys_v2.mtk.so
 system_ext/lib64/libapuwarehmp.mtk.so
@@ -1114,13 +1110,9 @@ system_ext/lib64/libarmnn_ndk.mtk.so
 system_ext/lib64/libcmdl_ndk.mtk.so
 system_ext/lib64/libmvpu_cic_ci_compiler.mtk.so
 system_ext/lib64/libmvpu_cic_ci_compiler_25.mtk.so
-system_ext/lib64/libmvpu_cic_ci_compiler_30.mtk.so
 system_ext/lib64/libmvpu_clc_14_mvpu_debuginfo_25.mtk.so
 system_ext/lib64/libmvpu_clc_14_mvpu_elf_25.mtk.so
 system_ext/lib64/libmvpu_clc_14_mvpu_utility_25.mtk.so
-system_ext/lib64/libmvpu_clc_30_mvpu_debuginfo.mtk.so
-system_ext/lib64/libmvpu_clc_30_mvpu_elf.mtk.so
-system_ext/lib64/libmvpu_clc_30_mvpu_utility.mtk.so
 system_ext/lib64/libmvpu_clc_mvpu_debuginfo.mtk.so
 system_ext/lib64/libmvpu_clc_mvpu_elf.mtk.so
 system_ext/lib64/libmvpu_clc_mvpu_utility.mtk.so
@@ -1128,34 +1120,26 @@ system_ext/lib64/libmvpu_config.mtk.so
 system_ext/lib64/libmvpu_engine.mtk.so
 system_ext/lib64/libmvpu_engine_25.mtk.so
 system_ext/lib64/libmvpu_engine_25_pub.mtk.so
-system_ext/lib64/libmvpu_engine_30.mtk.so
 system_ext/lib64/libmvpu_engine_pub.mtk.so
 system_ext/lib64/libmvpu_pattern.mtk.so
 system_ext/lib64/libmvpu_pattern_25.mtk.so
 system_ext/lib64/libmvpu_pattern_25_pub.mtk.so
-system_ext/lib64/libmvpu_pattern_30.mtk.so
 system_ext/lib64/libmvpu_pattern_pub.mtk.so
 system_ext/lib64/libmvpu_runtime.mtk.so
 system_ext/lib64/libmvpu_runtime_25.mtk.so
 system_ext/lib64/libmvpu_runtime_25_pub.mtk.so
-system_ext/lib64/libmvpu_runtime_30.mtk.so
 system_ext/lib64/libmvpu_runtime_builtin.mtk.so
 system_ext/lib64/libmvpu_runtime_builtin_25.mtk.so
 system_ext/lib64/libmvpu_runtime_pub.mtk.so
 system_ext/lib64/libmvpuop25_mtk_cv.mtk.so
 system_ext/lib64/libmvpuop25_mtk_nn.mtk.so
-system_ext/lib64/libmvpuop30_mtk_nn.mtk.so
 system_ext/lib64/libmvpuop_mtk_cv.mtk.so
 system_ext/lib64/libmvpuop_mtk_nn.mtk.so
 system_ext/lib64/libneuron_graph_delegate.mtk.so
-system_ext/lib64/libneuron_sys_util.mtk.so
-system_ext/lib64/libneuronservice_adapter.mtk.so
-system_ext/lib64/libneuronusdk_adapter.9.mtk.so;FIX_SONAME
-system_ext/lib64/libneuronusdk_adapter.mtk.so;FIX_SONAME
+system_ext/lib64/libneuronusdk_adapter.mtk.so
 system_ext/lib64/libnir_neon_driver_ndk.mtk.so
 system_ext/lib64/libtflite_mtk.mtk.so
 system_ext/lib64/libtflite_mtk.so
-system_ext/lib64/vendor.mediatek.hardware.apuware.apusys-V5-ndk.so
 system_ext/lib64/vendor.mediatek.hardware.apuware.apusys@1.0.so
 system_ext/lib64/vendor.mediatek.hardware.apuware.apusys@2.0.so
 system_ext/lib64/vendor.mediatek.hardware.apuware.apusys@2.1.so
@@ -1163,10 +1147,8 @@ system_ext/lib64/vendor.mediatek.hardware.apuware.hmp@1.0.so
 system_ext/lib64/vendor.mediatek.hardware.apuware.utils-V1-ndk.so
 system_ext/lib64/vendor.mediatek.hardware.apuware.utils@1.0.so
 system_ext/lib64/vendor.mediatek.hardware.apuware.utils@2.0.so
-system_ext/lib64/vendor.mediatek.hardware.apuware.xrp-V1-ndk.so
 system_ext/lib64/vendor.mediatek.hardware.apuware.xrp@1.0.so
 system_ext/lib64/vendor.mediatek.hardware.apuware.xrp@2.0.so
-system_ext/lib64/vendor.mediatek.hardware.neuropilot.neuronservice-V1-ndk.so
 vendor/bin/hw/android.hardware.neuralnetworks-shim-service-mtk
 vendor/bin/hw/vendor.mediatek.hardware.mmagent-service
 vendor/etc/init/android.hardware.neuralnetworks-shim-service-mtk.rc
@@ -1181,7 +1163,7 @@ vendor/lib64/libapu_mdw.so
 vendor/lib64/libapu_mdw_batch.so
 vendor/lib64/libapusys.so
 vendor/lib64/libarmnn.so
-vendor/lib64/libarmnn_ndk.mtk.vndk.so;FIX_SONAME
+vendor/lib64/libarmnn_ndk.mtk.vndk.so
 vendor/lib64/libcmdl.so
 vendor/lib64/libcmdl_ndk.mtk.vndk.so
 vendor/lib64/libion_mtk.so
@@ -1242,7 +1224,7 @@ odm/etc/libnfc-nxp_RF.conf:vendor/libnfc-nxp_RF.conf
 vendor/bin/hw/vendor.xiaomi.hardware.secure_element-service
 vendor/etc/init/secure_element-service.rc
 vendor/lib64/libmigpese@2.0.so
-vendor/lib64/libsn220u_fw.so;DISABLE_CHECKELF
+vendor/lib64/libsn220u_fw.so
 
 # NVRAM
 vendor/bin/hw/vendor.mediatek.hardware.nvram-service
@@ -1332,6 +1314,8 @@ vendor/lib64/vendor.mediatek.hardware.netdagent@1.0.so
 system_ext/bin/vtservice
 system_ext/etc/init/init.vtservice.rc
 system_ext/etc/sysconfig/com.mediatek.ims.config.xml
+system_ext/framework/mediatek-common.jar
+system_ext/framework/mediatek-framework.jar
 system_ext/framework/mediatek-ims-base.jar
 system_ext/framework/mediatek-ims-common.jar
 system_ext/framework/mediatek-ims-extension-plugin.jar
@@ -1346,7 +1330,7 @@ system_ext/lib64/libimsma_socketwrapper.so
 system_ext/lib64/libmtk_vt_service.so
 system_ext/lib64/libmtk_vt_wrapper.so
 system_ext/lib64/libsignal.so
-system_ext/lib64/libsink.so:system_ext/lib64/libsink-mtk.so;FIX_SONAME
+system_ext/lib64/libsink.so:system_ext/lib64/libsink-mtk.so
 system_ext/lib64/libsource.so
 system_ext/lib64/libvcodec_cap.so
 system_ext/lib64/libvcodec_capenc.so
@@ -1373,7 +1357,7 @@ vendor/lib64/hw/android.hardware.sensors@2.X-subhal-mediatek.so
 vendor/lib64/hw/sensors.mediatek.V2.0.so;SYMLINK=vendor/lib64/hw/sensors.mt6897.so
 vendor/lib64/libhfmanager.so
 vendor/lib64/libksensor.so
-vendor/lib64/libnotifyaudiohal.so;FIX_SONAME
+vendor/lib64/libnotifyaudiohal.so
 # Declared in vendor/etc/sensors/hals.conf but was never extracted, so the
 # multihal silently loaded one sub-HAL short. It provides xiaomi.sensor.
 # large_area_detect only - NOT xiaomi.sensor.fod, which comes from the MediaTek
@@ -1452,11 +1436,9 @@ vendor/bin/tee-supplicant
 vendor/etc/init/miteelog.rc
 vendor/etc/init/tee-supplicant.rc
 vendor/lib64/libteecli.so
-vendor/mitee/ta/123af5d1-d6f5-cc54-f78fa19030b2e76a.ta
 vendor/mitee/ta/2e8fade5-0c7a-46cc-810e6468baee66b9.ta
 vendor/mitee/ta/377ee4e8-af0e-474f-a9d636a9268fe85c.ta
 vendor/mitee/ta/4d573443-6a56-4272-ac6f2425af9ef9bb.ta
-vendor/mitee/ta/59a4867c-9fe5-f7c2-b409a46bae6ff73e.ta
 vendor/mitee/ta/68bcd09d-4101-4c0a-9552ed0af9ae16b2.ta
 vendor/mitee/ta/86f623f6-a299-4dfd-b560ffd3e5a62c29.ta
 vendor/mitee/ta/88ce8e6b-8646-4092-bb78faf5b55ff4df.ta
@@ -1478,7 +1460,7 @@ vendor/etc/wifi/p2p_supplicant_overlay.conf
 vendor/etc/wifi/wpa_supplicant_overlay.conf
 vendor/firmware/txpowerctrl.cfg
 vendor/firmware/wifi.cfg
-vendor/lib64/libwifi-hal.so:vendor/lib64/libwifi-hal-mtk.so;FIX_SONAME
+vendor/lib64/libwifi-hal.so:vendor/lib64/libwifi-hal-mtk.so
 
 # ============================================================
 # degas-specific blobs (Phase B)
@@ -1579,9 +1561,6 @@ odm/etc/camera/125_Latin.png
 odm/etc/camera/126_Fantasy2.png
 odm/etc/camera/127_Creamy.png
 odm/etc/camera/128_Sepia.png
-odm/etc/camera/129_LeicaVivid.png
-odm/etc/camera/130_LeicaNatural.png
-odm/etc/camera/131_MonochromeTrue.png
 odm/etc/camera/132_MonochromeHighContrast.png
 odm/etc/camera/134_MonochromeBlue.png
 odm/etc/camera/135_Classical.png
@@ -1609,9 +1588,6 @@ odm/etc/camera/156_ColdWhite.png
 odm/etc/camera/157_Native.png
 odm/etc/camera/158_BWClassical.png
 odm/etc/camera/159_Flowers.png
-odm/etc/camera/160_Vivid.png
-odm/etc/camera/161_KP160.png
-odm/etc/camera/162_Natural.png
 odm/etc/camera/CameraImageSize_gl.bin
 odm/etc/camera/CameraPlatformInfo_gl.bin
 odm/etc/camera/CameraPlatformInfo_gl_factory.bin
@@ -1799,7 +1775,6 @@ odm/etc/camera/beauty/resources/render/Effect/effect_mode_front.json
 odm/etc/camera/beauty/resources/render/Effect/effect_mode_front_other.json
 odm/etc/camera/beauty/resources/render/Effect/effect_mode_rear_vivid_reshape.json
 odm/etc/camera/beauty/resources/render/Effect/effect_mode_rear_vivid_retouch.json
-odm/etc/camera/cameraopt_reclaim.json
 odm/etc/camera/com.xiaomi.dcal.wt.golden
 odm/etc/camera/com.xiaomi.dcal.wu.golden
 odm/etc/camera/dualcam_caputre_h512w512_quan16.minn
@@ -1916,128 +1891,23 @@ odm/etc/camera/xiaomi/thirdpartyfrontsnapshotjpegr.json
 odm/etc/camera/xiaomi/thirdpartysnapshotjpegr.json
 odm/etc/camera/xiaomi/tprearsimplevideo.json
 odm/etc/camera/xiaomi/tpwechatsimplevideo.json
-odm/etc/camera/xiaomi/watermark/MiSans-Demibold.ttf
-odm/etc/camera/xiaomi/watermark/MiSans-Medium.ttf
-odm/etc/camera/xiaomi/watermark/MiSans-Regular.ttf
-odm/etc/camera/xiaomi/watermark/MiSansArabicVF.ttf
-odm/etc/camera/xiaomi/watermark/MiSansTibetanVF.ttf
-odm/etc/camera/xiaomi/watermark/Noto-COLRv1-emojicompat.ttf
-odm/etc/camera/xiaomi/watermark/Oxanium-Medium.ttf
-odm/etc/camera/xiaomi/watermark/ic_cv_film_logo.png
-odm/etc/camera/xiaomi/watermark/ic_cv_film_logo_white.png
 odm/etc/camera/xiaomi/watermark/ic_cv_logo.png
 odm/etc/camera/xiaomi/watermark/ic_cv_logo_p3.png
-odm/etc/camera/xiaomi/watermark/ic_cv_poco_logo.png
-odm/etc/camera/xiaomi/watermark/ic_cv_poco_logo_white.png
-odm/etc/camera/xiaomi/watermark/ic_cv_redmi_logo.png
-odm/etc/camera/xiaomi/watermark/ic_cv_redmi_logo_white.png
-odm/etc/camera/xiaomi/watermark/ic_cv_xiaomi_logo.png
-odm/etc/camera/xiaomi/watermark/ic_cv_xiaomi_logo_white.png
-odm/etc/camera/xiaomi/watermark/ic_wp_0100_c.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_0101.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_0101_c.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_0214.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_0601.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_0815_c.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_1208_c.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_1225.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_agra_fort.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_amber_fort.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_beauty_charm.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_beijing.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_bluesky.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_buddha.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_cat.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_cat_c.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_chengdu.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_chongqing.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_cloudy.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_coconut_tree.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_coffee.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_coffee_c.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_cow.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_curry.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_delicacy.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_diwali.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_dog.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_dog_c.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_dussehra.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_elephant_god.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_fleshiness.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_flower.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_gateway_delhi.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_gateway_mumbai.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_grassplot.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_great_wall.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_gu_lang_island.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_guangzhou.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_hang_ya_cave.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_hangzhou.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_happy_time.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_holi.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_huoguo.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_kids.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_kids_c.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_leafs.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_monkey.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_motorcycle.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_mount_huang.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_namaste.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_nanjing.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_nightscape.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_overcast.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_party_time.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_plants.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_rakhi.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_red_fort.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_republic_day.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_shanghai.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_sunrise_sunset.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_super_moon_airplane.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_super_moon_black_cat.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_super_moon_branch_bird.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_super_moon_cable_car.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_super_moon_climb.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_super_moon_flying_bird.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_super_moon_leaf.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_super_moon_text_1.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_super_moon_text_2.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_super_moon_text_3.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_super_moon_text_4.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_super_moon_text_5.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_super_moon_text_7.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_super_moon_text_8.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_super_moon_window.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_suzhou.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_suzhou_gardens.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_taj_mahal.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_temple_of_heaven.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_the_palace_museum.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_the_potala_palace.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_the_summer_palace.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_the_terracotta_army.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_tianjin.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_tutuk.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_underwater.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_victoria_harbor.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_west_lake.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_wuhan.webp
-odm/etc/camera/xiaomi/watermark/ic_wp_zhang_jia_jie.webp
 odm/etc/camera/xiaomi/watermark/noise_logo.png
 
 # Camera DataSet (degas sensor tuning DBs)
-odm/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/default_sensor/mt6897/ISP_mapping.db;SYMLINK=odm/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/default_sensor/ISP_mapping.db;MAKE_COPY_RULE_ONLY
-odm/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/default_sensor/mt6897/ISP_param.db;SYMLINK=odm/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/default_sensor/ISP_param.db;MAKE_COPY_RULE_ONLY
-odm/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/degasimx906wide_mipi_raw/mt6897/ISP_mapping.db;SYMLINK=odm/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/degasimx906wide_mipi_raw/ISP_mapping.db;MAKE_COPY_RULE_ONLY
-odm/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/degasimx906wide_mipi_raw/mt6897/ISP_param.db;SYMLINK=odm/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/degasimx906wide_mipi_raw/ISP_param.db;MAKE_COPY_RULE_ONLY
-odm/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/degasov13b10ultra_mipi_raw/mt6897/ISP_mapping.db;SYMLINK=odm/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/degasov13b10ultra_mipi_raw/ISP_mapping.db;MAKE_COPY_RULE_ONLY
-odm/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/degasov13b10ultra_mipi_raw/mt6897/ISP_param.db;SYMLINK=odm/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/degasov13b10ultra_mipi_raw/ISP_param.db;MAKE_COPY_RULE_ONLY
-odm/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/degass5kjn1tele_mipi_raw/mt6897/ISP_mapping.db;SYMLINK=odm/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/degass5kjn1tele_mipi_raw/ISP_mapping.db;MAKE_COPY_RULE_ONLY
-odm/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/degass5kjn1tele_mipi_raw/mt6897/ISP_param.db;SYMLINK=odm/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/degass5kjn1tele_mipi_raw/ISP_param.db;MAKE_COPY_RULE_ONLY
-odm/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/degass5kkd1front_mipi_raw/mt6897/ISP_mapping.db;SYMLINK=odm/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/degass5kkd1front_mipi_raw/ISP_mapping.db;MAKE_COPY_RULE_ONLY
-odm/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/degass5kkd1front_mipi_raw/mt6897/ISP_param.db;SYMLINK=odm/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/degass5kkd1front_mipi_raw/ISP_param.db;MAKE_COPY_RULE_ONLY
-odm/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB_aov/default_sensor/mt6897/ISP_mapping.db;SYMLINK=odm/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB_aov/default_sensor/ISP_mapping.db;MAKE_COPY_RULE_ONLY
-odm/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB_aov/default_sensor/mt6897/ISP_param.db;SYMLINK=odm/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB_aov/default_sensor/ISP_param.db;MAKE_COPY_RULE_ONLY
+odm/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/default_sensor/mt6897/ISP_mapping.db;SYMLINK=odm/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/default_sensor/ISP_mapping.db
+odm/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/default_sensor/mt6897/ISP_param.db;SYMLINK=odm/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/default_sensor/ISP_param.db
+odm/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/degasimx906wide_mipi_raw/mt6897/ISP_mapping.db;SYMLINK=odm/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/degasimx906wide_mipi_raw/ISP_mapping.db
+odm/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/degasimx906wide_mipi_raw/mt6897/ISP_param.db;SYMLINK=odm/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/degasimx906wide_mipi_raw/ISP_param.db
+odm/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/degasov13b10ultra_mipi_raw/mt6897/ISP_mapping.db;SYMLINK=odm/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/degasov13b10ultra_mipi_raw/ISP_mapping.db
+odm/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/degasov13b10ultra_mipi_raw/mt6897/ISP_param.db;SYMLINK=odm/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/degasov13b10ultra_mipi_raw/ISP_param.db
+odm/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/degass5kjn1tele_mipi_raw/mt6897/ISP_mapping.db;SYMLINK=odm/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/degass5kjn1tele_mipi_raw/ISP_mapping.db
+odm/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/degass5kjn1tele_mipi_raw/mt6897/ISP_param.db;SYMLINK=odm/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/degass5kjn1tele_mipi_raw/ISP_param.db
+odm/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/degass5kkd1front_mipi_raw/mt6897/ISP_mapping.db;SYMLINK=odm/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/degass5kkd1front_mipi_raw/ISP_mapping.db
+odm/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/degass5kkd1front_mipi_raw/mt6897/ISP_param.db;SYMLINK=odm/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/degass5kkd1front_mipi_raw/ISP_param.db
+odm/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB_aov/default_sensor/mt6897/ISP_mapping.db;SYMLINK=odm/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB_aov/default_sensor/ISP_mapping.db
+odm/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB_aov/default_sensor/mt6897/ISP_param.db;SYMLINK=odm/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB_aov/default_sensor/ISP_param.db
 
 # Camera libs/plugins
 odm/lib64/camera/plugins/com.xiaomi.plugin.arcrawhdr.so
@@ -2050,7 +1920,6 @@ odm/lib64/camera/plugins/com.xiaomi.plugin.facebeautypreview.so
 odm/lib64/camera/plugins/com.xiaomi.plugin.filter.so
 odm/lib64/camera/plugins/com.xiaomi.plugin.gainmap.so
 odm/lib64/camera/plugins/com.xiaomi.plugin.gainmapPostProc.so
-odm/lib64/camera/plugins/com.xiaomi.plugin.heifedit.so
 odm/lib64/camera/plugins/com.xiaomi.plugin.hwhalproc.so
 odm/lib64/camera/plugins/com.xiaomi.plugin.hwstream.so
 odm/lib64/camera/plugins/com.xiaomi.plugin.idle.so
@@ -2064,9 +1933,9 @@ odm/lib64/camera/plugins/com.xiaomi.plugin.mideflicker.so
 odm/lib64/camera/plugins/com.xiaomi.plugin.midualbokehstream.so
 odm/lib64/camera/plugins/com.xiaomi.plugin.miellc.so
 odm/lib64/camera/plugins/com.xiaomi.plugin.mifrontaibokehstream.so
-odm/lib64/camera/plugins/com.xiaomi.plugin.mihisv1.so;DISABLE_CHECKELF
-odm/lib64/camera/plugins/com.xiaomi.plugin.mihisv2.so;DISABLE_CHECKELF
-odm/lib64/camera/plugins/com.xiaomi.plugin.mihisv3.so;DISABLE_CHECKELF
+odm/lib64/camera/plugins/com.xiaomi.plugin.mihisv1.so
+odm/lib64/camera/plugins/com.xiaomi.plugin.mihisv2.so
+odm/lib64/camera/plugins/com.xiaomi.plugin.mihisv3.so
 odm/lib64/camera/plugins/com.xiaomi.plugin.mimotionvideo.so
 odm/lib64/camera/plugins/com.xiaomi.plugin.misat.so
 odm/lib64/camera/plugins/com.xiaomi.plugin.mivideonight.so
@@ -2273,7 +2142,6 @@ odm/lib64/libarcsoft_turbo_hdr_detection.so
 odm/lib64/libarcsoft_turbo_sr_detection.so
 odm/lib64/libc++_shared.so
 odm/lib64/libcamera_scene.so
-odm/lib64/libcameraheif.so
 odm/lib64/libdlrmsc.so
 odm/lib64/libellv.so
 odm/lib64/libmiSAT.so
@@ -2283,7 +2151,6 @@ odm/lib64/libmialgo_ainr_v1.so
 odm/lib64/libmialgo_ds_nn.so
 odm/lib64/libmialgo_ellc.so
 odm/lib64/libmialgo_sd.so
-odm/lib64/libminikin.xiaomi.so
 odm/lib64/libmiphone_capture_mdbokeh.so
 odm/lib64/libmiphone_preview_bokeh.so
 odm/lib64/libmiphone_preview_depth.so
@@ -2304,9 +2171,6 @@ odm/lib64/temp/libcom.xiaomi.hwadapter.decoupleutil.so
 odm/lib64/temp/libcom.xiaomi.hwadapter.postprocinterface.so
 odm/lib64/temp/mt6897/libmtkcam.atmseventmgr.so;SYMLINK=odm/lib64/temp/libmtkcam.atmseventmgr.so;MODULE_SUFFIX=-odm-temp
 odm/lib64/temp/mt6897/libmtkcam_metadata.so;SYMLINK=odm/lib64/temp/libmtkcam_metadata.so;MODULE_SUFFIX=-odm-temp
-system_ext/lib/vendor.mediatek.hardware.audio-V1-ndk.so
-system_ext/lib/vendor.mediatek.hardware.mbrain-V2-ndk.so
-system_ext/lib/vendor.mediatek.hardware.pq_aidl-V7-ndk.so
 system_ext/lib64/libcameraopt.so
 system_ext/lib64/vendor.mediatek.hardware.audio-V1-ndk.so
 system_ext/lib64/vendor.mediatek.hardware.mbrain-V2-ndk.so
@@ -2331,7 +2195,6 @@ vendor/etc/thermal/thermal_policy_09.conf
 vendor/etc/thermalbreakboostconfig.xml
 vendor/lib64/libHardwareBacklightcore.so
 vendor/lib64/libIntelligentFocus.so
-vendor/lib64/libSEGModel.so
 vendor/lib64/libcameraopt.so;MODULE_SUFFIX=-vendor
 vendor/lib64/libcodec2_vpp_frc_plugin.so
 vendor/lib64/libcom.xiaomi.attribute.so
@@ -2355,8 +2218,6 @@ vendor/lib64/libecoengine.so
 vendor/lib64/libmtkcam_hal_custom_state.so
 vendor/lib64/libmtkcam_hal_custom_utils.so
 vendor/lib64/libofflinedebugdata.so
-vendor/lib64/libopencv_core.so
-vendor/lib64/libopencv_imgproc.so
 vendor/lib64/librendercore.so
 vendor/lib64/vendor.mediatek.hardware.apuware.apusys-V3-ndk.so
 vendor/lib64/vendor.mediatek.hardware.camera.aovservice-V3-ndk.so
@@ -2366,7 +2227,7 @@ vendor/lib64/vendor.xiaomi.hardware.aidlbgservice-V1-impl.so
 vendor/lib64/vendor.xiaomi.hardware.aidlbgservice-V1-ndk.so
 vendor/lib64/vendor.xiaomi.hardware.bgservice@1.0-impl.so
 vendor/lib64/vendor.xiaomi.hardware.quickcamera-V1-ndk_platform.so
-vendor/lib64/vendor.xiaomi.hw.touchfeature-V1-ndk.so
+vendor/lib64/vendor.xiaomi.hw.touchfeature-V1-ndk.so;MODULE_SUFFIX=-vendor
 
 # Stock Wifi resource RRO overlays (prebuilt, keep signature)
 
@@ -2404,10 +2265,30 @@ vendor/framework/androidx.camera.extensions.impl.jar:vendor/framework/androidx.c
 vendor/lib64/libcom.xiaomi.hwadapter.decoupleutil.so;MODULE_SUFFIX=-vendor
 vendor/lib64/libcom.xiaomi.hwadapter.postprocinterface.so;MODULE_SUFFIX=-vendor
 
-vendor/bin/hypsys_vendor
-vendor/bin/hw/vendor.xiaomi.hardware.misys.core-service
 vendor/etc/init/vendor.xiaomi.hardware.misys.core-service.rc
-vendor/lib64/vendor.xiaomi.hardware.misys.common-V3-ndk.so
 vendor/lib64/vendor.xiaomi.hardware.misys.core-V1-ndk.so
-vendor/lib64/vendor.xiaomi.hardware.mtkblackbox-V2-ndk.so
-vendor/lib64/xiaomi.system.hypsys.common-V1-ndk.so
+
+# Android 14 (OS1.0.12.0.UNEEUXM) specific blobs
+system_ext/lib64/libmbrainSDK.so
+system_ext/lib64/vendor.mediatek.hardware.apuware.apusys-V3-ndk.so
+system_ext/lib64/vendor.mediatek.hardware.audio@7.1.so
+system_ext/lib64/vendor.mediatek.hardware.audio@8.1.so
+system_ext/lib64/vendor.mediatek.hardware.pq_aidl-V2-ndk.so
+vendor/bin/hw/vendor.xiaomi.hardware.misys.common.service
+vendor/bin/hw/vendor.xiaomi.hardware.misys.core.service
+vendor/etc/init/vendor.xiaomi.hardware.misys.common-service.rc
+vendor/etc/vintf/manifest/vendor.xiaomi.hardware.misys.common.xml
+vendor/etc/vintf/manifest/vendor.xiaomi.hardware.misys.core.xml
+vendor/lib64/vendor.xiaomi.hardware.misys.common-V1-ndk.so
+vendor/bin/hw/mfp-daemon
+vendor/etc/init/init.mfp-daemon.aidl.rc
+vendor/etc/vintf/manifest/AHBF-V3-service.xml
+vendor/etc/vintf/manifest/fod-aidl.xml
+vendor/lib64/android.hardware.biometrics.fingerprint-V3-ndk.so
+vendor/lib64/com.fingerprints.extension3-V1-ndk.so
+vendor/lib64/vendor.xiaomi.hardware.fingerprintextension-V1-ndk.so
+odm/etc/camera/129_Vivid.png
+odm/etc/camera/130_Natural.png
+odm/etc/camera/131_Monochrome.png
+odm/etc/camera/133_MonochromeBrown.png
+odm/etc/vintf/manifest/vendor.xiaomi.hw.touchfeature-service.xml
