@@ -2,25 +2,41 @@
 ro.audio.flinger_standbytime_ms=2000
 ro.audio.usb.period_us=16000
 
-# Bluetooth
-persist.bluetooth.a2dp_offload.coex_buf_count=3
-persist.bluetooth.a2dp_offload.disabled=false
-
 # Radio
 ro.fota.oem=Xiaomi
 ro.mi.os.soc.vendor=mtk
 ro.vendor.mtk_cta_set=1
 ro.vendor.mtk_gwsd_support=1
-ro.vendor.mtk_telephony_add_on_policy=0
 ro.vendor.vodata_support=1
 vendor.rild.libargs=-d /dev/ttyC0
-vendor.rild.libpath=mtk-ril.so
+
+# Logging
+# citsensorservice and the composer's CWB path log every ambient-light sample
+# (~220 lines/s, over half of all logcat traffic on this device) and they use
+# the E level for routine output, so a level filter is not enough. Silencing
+# them cuts the daemon's CPU roughly in half while the screen is off.
+# Re-enable any of them at runtime with `setprop log.tag.<tag> V`.
+log.tag.HfLooper=S
+log.tag.HfManager=S
+log.tag.libcomposer_ext=W
+log.tag.libsensor-displayInfoManager=S
+log.tag.libsensor-displayalgo=S
+log.tag.libsensor-frameBufferManager=S
+log.tag.libsensor-parseRGB=S
+log.tag.libsensor-ssccalapi=S
 
 # Media
 media.stagefright.thumbnail.prefer_hw_codecs=true
 
-# Verison
 ro.mi.os.version.code=3
-ro.mi.os.version.incremental=3.0.303.0.WNERUXM
-ro.miui.build.region=ru
+ro.mi.os.version.incremental=OS3.0.4.0.WNEMIXM
+ro.miui.build.region=global
+ro.miui.notch=1
 ro.product.marketname=Xiaomi 14T
+
+# Camera (MiuiCamera 6.x re-signed signature check bypass, Live Photo, Leica theme)
+camera.debug.safe.check.disable=true
+ro.product.camera.livephoto.support=3
+ro.theme_customize=LCC
+
+debug.graphics.game_default_frame_rate.disabled=true
