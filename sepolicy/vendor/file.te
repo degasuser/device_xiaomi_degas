@@ -10,6 +10,9 @@ type vendor_persist_display_file, file_type;
 type vendor_sysfs_displayfeature, fs_type, sysfs_type;
 
 
+# Block devices (Android 14 QPR1 compatibility for lineage-21 mtk sepolicy_vndr)
+type dtbo_block_device, dev_type;
+
 # TEE (MITEE)
 type mitee_client_device, dev_type, mlstrustedobject;
 
