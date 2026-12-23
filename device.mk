@@ -259,9 +259,9 @@ PRODUCT_BOOT_JARS += \
     mediatek-telephony-common \
     xiaomi-telephony-stub
 
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/permissions/privapp-permissions-com.mediatek.ims.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/privapp-permissions-com.mediatek.ims.xml \
-    $(LOCAL_PATH)/configs/permissions/privapp-permissions-com.mediatek.telephony.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/privapp-permissions-com.mediatek.telephony.xml
+PRODUCT_PACKAGES += \
+    privapp-permissions-com.mediatek.ims.xml \
+    privapp-permissions-com.mediatek.telephony.xml
 
 # Sensors
 PRODUCT_PACKAGES += \
