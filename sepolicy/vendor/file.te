@@ -10,6 +10,9 @@ type vendor_persist_display_file, file_type;
 type vendor_sysfs_displayfeature, fs_type, sysfs_type;
 
 
+# TEE (MITEE)
+type mitee_client_device, dev_type, mlstrustedobject;
+
 # Touch
 type proc_touch, fs_type, proc_type;
 type sysfs_touch, fs_type, sysfs_type;
