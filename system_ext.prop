@@ -29,6 +29,11 @@ log.tag.libcomposer_ext=W
 # Media
 media.stagefright.thumbnail.prefer_hw_codecs=true
 
+# Camera
+camera.debug.safe.check.disable=true
+ro.product.camera.livephoto.support=3
+ro.theme_customize=LCC
+
 # Stock vendor compatibility version
 ro.mi.os.version.code=3
 ro.mi.os.version.incremental=OS3.0.306.0.WNEEUXM

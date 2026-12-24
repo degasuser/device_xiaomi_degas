@@ -100,7 +100,16 @@ PRODUCT_PACKAGES += \
     android.hardware.camera.concurrent.prebuilt.xml \
     android.hardware.camera.flash-autofocus.prebuilt.xml \
     android.hardware.camera.full.prebuilt.xml \
-    android.hardware.camera.raw.prebuilt.xml
+    android.hardware.camera.raw.prebuilt.xml \
+    libgui_shim_miuicamera
+
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/miuicamera/default-permissions-miuicamera-degas.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/default-permissions/default-permissions-miuicamera-degas.xml \
+    $(LOCAL_PATH)/configs/miuicamera/miuicamera-hiddenapi-allowlist-degas.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/sysconfig/miuicamera-hiddenapi-allowlist-degas.xml \
+    $(LOCAL_PATH)/configs/miuicamera/privapp-permissions-miuicamera-degas.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/privapp-permissions-miuicamera-degas.xml
+
+$(call inherit-product-if-exists, vendor/xiaomi/miuicamera/miuicamera.mk)
+$(call inherit-product-if-exists, device/xiaomi/degas-miuicamera/device.mk)
 
 # Chipinfo
 PRODUCT_PACKAGES += \
@@ -246,7 +255,8 @@ PRODUCT_PACKAGES += \
     DegasFrameworksOverlay \
     DegasSettingsOverlay \
     DegasSystemUIOverlay \
-    DegasWifiOverlay
+    DegasWifiOverlay \
+    LineageApertureOverlayDegas
 
 PRODUCT_PACKAGES += \
     NcmTetheringOverlay
