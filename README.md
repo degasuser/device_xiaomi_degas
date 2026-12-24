@@ -1,12 +1,12 @@
-# Xiaomi 14T (degas) — LineageOS 24.0
+# Xiaomi 14T (degas) — RisingOS Revived 17
 
-> **DerpFest 17 adaptation.** This branch builds `lineage_degas` for
-> DerpFest 17 with bundled GApps (`lunch lineage_degas-cp2a-userdebug &&
-> m bacon`, local manifest: `derpfest-17` branch of
-> degasuser/local_manifests). DerpFest is a LineageOS-based AOSP ROM,
-> so the same device tree and patches work as for crDroid; apply-patches
-> detects DerpFest via `packages/apps/DerpFestParts`. The Leica camera
-> wiring from the `infinity-17` branch is carried over.
+> **RisingOS Revived 17 adaptation.** This branch builds `lineage_degas` for
+> **RisingOS Revived 17** (`seventeen` branch of `RisingOS-Revived/android`)
+> with bundled GMS (`riseup degas userdebug && rise b` or
+> `lunch lineage_degas-cp2a-userdebug && mka bacon`, local manifest:
+> `rising-17` branch of `degasuser/local_manifests`).
+> Includes the Aperture overlay + MiuiCamera 6.x camera pipeline fixes from
+> `infinity-17`.
 > All device work, history and attribution below belong to the original
 > authors: Mikhail Mlhcnn (Advnirr), Degas Developers, the PixelOS 17 port
 > author (notnotshuts) and the mt6897-devs duchamp contributors.
