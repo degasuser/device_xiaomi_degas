@@ -928,6 +928,7 @@ vendor/etc/init/vendor.xiaomi.hardware.displayfeature_aidl-service.rc
 vendor/etc/vintf/manifest/vendor.xiaomi.hardware.displayfeature_aidl-service.xml
 vendor/lib64/libdisplayfeature.so
 vendor/lib64/libdisplayfeatureservice.so
+vendor/lib64/vendor.xiaomi.hardware.displayfeature_aidl-V2-ndk.so
 
 # Display Feature (Configs)
 odm/etc/df_default.xml
@@ -1043,7 +1044,6 @@ vendor/etc/init/android.hardware.security.keymint.mitee@3.0-service.rc
 vendor/etc/vintf/manifest/android.hardware.security.keymint-service.mitee.xml
 vendor/etc/vintf/manifest/android.hardware.security.secureclock-service.mitee.xml
 vendor/etc/vintf/manifest/android.hardware.security.sharedsecret-service.mitee.xml
-vendor/lib64/android.hardware.security.keymint-V3-ndk.so:vendor/lib64/android.hardware.security.keymint-V3-ndk-v34.so
 
 # Ladder
 vendor/lib64/libladder.so
@@ -2220,6 +2220,7 @@ vendor/lib64/libmtkcam_hal_custom_utils.so
 vendor/lib64/libofflinedebugdata.so
 vendor/lib64/librendercore.so
 vendor/lib64/vendor.mediatek.hardware.apuware.apusys-V3-ndk.so
+vendor/lib64/vendor.mediatek.hardware.audio-V1-ndk.so;MODULE_SUFFIX=-vendor
 vendor/lib64/vendor.mediatek.hardware.camera.aovservice-V3-ndk.so
 vendor/lib64/vendor.mediatek.hardware.mbrain-V2-ndk.so;MODULE_SUFFIX=-vendor
 vendor/lib64/vendor.mediatek.hardware.pq_aidl-V7-ndk.so;MODULE_SUFFIX=-vendor
@@ -2259,7 +2260,6 @@ vendor/data/model/x2_SR_dynamic.dla
 vendor/data/model/x3_SR_dynamic.dla
 vendor/etc/bh3.dla
 vendor/etc/genshin.dla
-vendor/etc/init/android.hardware.graphics.allocator-V1-service-mediatek.rc
 vendor/etc/permissions/camera_extensions.xml
 vendor/framework/androidx.camera.extensions.impl.jar:vendor/framework/androidx.camera.extensions.impl.xiaomi.jar
 vendor/lib64/libcom.xiaomi.hwadapter.decoupleutil.so;MODULE_SUFFIX=-vendor

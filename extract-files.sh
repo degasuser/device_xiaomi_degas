@@ -57,13 +57,9 @@ fi
 
 function blob_fixup() {
     case "${1}" in
-        odm/bin/hw/vendor.xiaomi.sensor.citsensorservice.aidl)
+        odm/etc/init/vendor.xiaomi.hw.touchfeature-service.rc)
             [ "$2" = "" ] && return 0
-            "${PATCHELF}" --add-needed "libbase_shim.so" "${2}" 2>/dev/null || true
-            ;;
-        vendor/lib64/hw/vendor.mediatek.hardware.pq_aidl-impl.so)
-            [ "$2" = "" ] && return 0
-            grep -q "libtinyxml2.so" "${2}" && "${PATCHELF}" --replace-needed "libtinyxml2.so" "libtinyxml2-v34.so" "${2}" 2>/dev/null || true
+            sed -i '/seclabel/d' "${2}"
             ;;
         vendor/lib64/libcodec2_mtk_c2store.so)
             [ "$2" = "" ] && return 0
