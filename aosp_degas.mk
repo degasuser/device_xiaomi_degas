@@ -42,3 +42,9 @@ PRODUCT_BUILD_PROP_OVERRIDES += \
     TARGET_PRODUCT=$(PRODUCT_SYSTEM_NAME)
 
 BUILD_FINGERPRINT := Xiaomi/degas_eea/degas:14/UP1A.231005.007/V816.0.12.0.UNEEUXM:user/release-keys
+
+ifneq ($(TARGET_BUILD_VARIANT),user)
+PRODUCT_SYSTEM_PROPERTIES += \
+    persist.sys.usb.config=adb \
+    ro.adb.secure=0
+endif

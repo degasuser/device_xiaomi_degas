@@ -131,6 +131,7 @@ PRODUCT_PACKAGES += \
     init.connectivity.rc \
     init.fingerprint.rc \
     init.mt6897.rc \
+    init.mt6897.usb.rc \
     init.project.rc \
     init.sensor_2_0.rc \
     ueventd.mt6897.rc \

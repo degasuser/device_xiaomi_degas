@@ -8,6 +8,9 @@ import /vendor/etc/init/hw/init.mtkgki.rc
 import /vendor/etc/init/hw/init.project.rc
 import /vendor/etc/init/hw/init.sensor_2_0.rc
 
+on early-init
+    write /sys/module/drm/parameters/vblankoffdelay -1
+
 on init
     write /proc/sys/net/core/rmem_max 8388608
     write /proc/sys/net/core/wmem_max 8388608
